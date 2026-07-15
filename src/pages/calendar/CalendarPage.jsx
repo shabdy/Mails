@@ -526,54 +526,6 @@ export default function CalendarPage() {
               )}
             </div>
 
-            {/* Upcoming Philippine holidays */}
-            <div className="bg-card border border-border rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
-              <div className="px-4 py-3 border-b border-border bg-muted/30">
-                <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-                  🎉 Upcoming Holidays
-                </h3>
-              </div>
-
-              {upcomingHolidays.length === 0 ? (
-                <div className="flex flex-col items-center py-8 text-muted-foreground gap-2">
-                  <p className="text-xs">No more holidays this year</p>
-                </div>
-              ) : (
-                <div className="divide-y divide-border">
-                  {upcomingHolidays.map((h) => {
-                    const [, hm, hd] = h.date.split("-").map(Number);
-                    return (
-                      <button
-                        key={h.date}
-                        onClick={() => {
-                          const [hy, hmo] = h.date.split("-").map(Number);
-                          setDirection(new Date(hy, hmo - 1, 1) >= new Date(y, m, 1) ? 1 : -1);
-                          setCursor({ y: hy, m: hmo - 1 });
-                          setSelectedKey(h.date);
-                        }}
-                        className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-muted/40 transition-all duration-200 group hover:pl-5"
-                      >
-                        <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 text-white flex flex-col items-center justify-center leading-none shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-200">
-                          <span className="text-[8px] font-semibold uppercase tracking-wide">
-                            {MONTHS[hm - 1].slice(0, 3)}
-                          </span>
-                          <span className="text-sm font-bold">{hd}</span>
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-foreground truncate group-hover:text-red-600 transition-colors">
-                            {h.name}
-                          </p>
-                          <p className="text-[10px] text-muted-foreground truncate mt-0.5">
-                            {HOLIDAY_TYPE_LABEL[h.type]}
-                          </p>
-                        </div>
-                        <span className={`w-2 h-2 rounded-full flex-shrink-0 ${HOLIDAY_DOT} group-hover:scale-150 transition-transform duration-200`} />
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
 
             {/* Legend */}
             <div className="bg-card border border-border rounded-2xl shadow-sm px-4 py-3 flex items-center gap-4 text-[11px] text-muted-foreground">
